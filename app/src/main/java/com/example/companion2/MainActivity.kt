@@ -307,7 +307,7 @@ class MainActivity : ComponentActivity() {
                     val now = System.currentTimeMillis()
                     sounds.repliedAt = now + 2000  // no "listening" chime over you as it connects
                     if (settings.wakeReply) replies.prepareReplies(gemini.key(), settings.voice)
-                    gemini.start(fromWakeWord = true, fastEar = wake.fastEarActive)
+                    gemini.start(fromWakeWord = true)
                     // It only says "Yes?" if you pause after its name (see checkReply)
                     replyLoud = 0
                     replyWantedAt = if (settings.wakeReply) now else 0L

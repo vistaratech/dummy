@@ -29,7 +29,7 @@
 // This firmware's version. Raise it for each new release; the app reads it from the update file
 // (the tag below) and from the neck, and offers the update when the file's is higher.
 #define FIRMWARE_VERSION "3"
-const char *VERSION_TAG = "ORBIT_NECK_VERSION=" FIRMWARE_VERSION;
+const char *VERSION_TAG = "DUMMY_NECK_VERSION=" FIRMWARE_VERSION;
 
 // ---------- Settings you may need to change ----------
 
@@ -281,7 +281,7 @@ void setupBluetooth() {
       COMMAND_UUID, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
   command->setCallbacks(new CommandCallbacks());
   BLECharacteristic *version = service->createCharacteristic(VERSION_UUID, BLECharacteristic::PROPERTY_READ);
-  version->setValue(VERSION_TAG + strlen("ORBIT_NECK_VERSION="));
+  version->setValue(VERSION_TAG + strlen("DUMMY_NECK_VERSION="));
   updateCharacteristic = service->createCharacteristic(
       UPDATE_UUID, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_READ);
   updateCharacteristic->setCallbacks(new UpdateCallbacks());

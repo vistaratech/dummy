@@ -1,0 +1,20 @@
+# Pushing a tag such as v0.2.0 publishes the APK from the "apk" branch as that release.
+# The APK is built and signed on the developer's computer, so the signing key never comes here.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: apk
+      - run: sha256sum --check Dummy.apk.sha256
+      - run: gh release create "$TAG" Dummy.apk --repo "$GITHUB_REPOSITORY" --title "Dummy ${TAG#v}" --notes-file NOTES.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}

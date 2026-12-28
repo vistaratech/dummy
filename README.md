@@ -12,6 +12,7 @@
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white">
   <img alt="ESP32" src="https://img.shields.io/badge/Neck-ESP32-E7352C?logo=espressif&logoColor=white">
+  <a href="https://github.com/vistaratech/dummy/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/vistaratech/dummy?label=Download&color=c2272d"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-f2b632"></a>
 </p>
 
@@ -45,19 +46,14 @@ ready, an ESP32 and two small servos.
 
 ## Try it
 
-You need an Android phone (Android 9 or newer), and JDK 17 or newer with the Android SDK
-(platform 37) on your computer.
+**[⬇ Download Dummy.apk](https://github.com/vistaratech/dummy/releases/latest/download/Dummy.apk)** for any
+Android phone with Android 9 or newer.
 
-```bash
-git clone https://github.com/vistaratech/dummy.git
-cd dummy
-./gradlew assembleDebug
-```
-
-1. Install `app/build/outputs/apk/debug/app-debug.apk` on the phone and stand it sideways.
-2. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey).
-3. In the app, long-press the eyes, open **Device**, paste the key and tap **Test**.
-4. Tap the eyes and say hello.
+1. Open the downloaded file on the phone. Android asks once to allow installing from your browser: allow it.
+2. Open **Dummy**, allow the camera and microphone, and stand the phone sideways.
+3. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey).
+4. Long-press the eyes, open **Device**, paste the key and tap **Test**.
+5. Tap the eyes and say hello.
 
 Without a key the eyes still work; it just can't talk. **Keep your key in the app, never in this repository.**
 
@@ -116,6 +112,19 @@ speaks [the neck protocol](docs/NECK_PROTOCOL.md) can be Dummy's body.
 - [ ] Neck set up for small MG90S servos
 - [ ] A 3D-printed body
 
+## Build it yourself
+
+You need JDK 17 or newer and the Android SDK (platform 37).
+
+```bash
+git clone https://github.com/vistaratech/dummy.git
+cd dummy
+./gradlew assembleDebug
+```
+
+The APK appears in `app/build/outputs/apk/debug/`. A copy you build is signed with your own key, so uninstall the
+downloaded one first.
+
 ## Join in
 
 Dummy is young, and there's plenty to build. Good places to start:
@@ -132,7 +141,7 @@ If Dummy made you smile, a ⭐ helps other people find it.
 ## License and thanks
 
 MIT, see [LICENSE](LICENSE). Dummy is built on open-source code: the original authors' notice is in that
-file, so keep it in any copy. Models by others are listed in [NOTICE](NOTICE).
+file, so keep it in any copy.
 
 DUM-E and Iron Man belong to Marvel. This is a fan-inspired hobby project with no connection to them.
 

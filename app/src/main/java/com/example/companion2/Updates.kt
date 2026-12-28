@@ -16,11 +16,11 @@ import org.json.JSONObject
 // Is there a newer Dummy? Once a day (or on demand) it asks GitHub for the latest release's
 // version number and APK asset (nothing about you is sent), and Settings → Device lets you
 // download and install it directly over this version.
-const val RELEASES_API = ""
-const val RELEASES_PAGE = ""
+const val RELEASES_API = "https://api.github.com/repos/vistaratech/dummy/releases/latest"
+const val RELEASES_PAGE = "https://github.com/vistaratech/dummy/releases/latest"
 
-// Off until this project publishes releases: then fill in the two addresses above and switch it on.
-val UPDATES_ON = false
+// Switch off in a copy that has no releases of its own
+val UPDATES_ON = true
 
 class Updates(private val settings: Settings, private val installed: String) {
     private val client = OkHttpClient.Builder().callTimeout(15, TimeUnit.SECONDS).build()

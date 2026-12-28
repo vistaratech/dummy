@@ -1052,7 +1052,7 @@ const val INTRO_SECONDS = 1.4f
 // The intro and the eyes both measure time from here, so nothing jumps between them.
 var animationStart = 0L
 
-// Start-up animation: a moon orbits a planet, then the orbit flattens out and the two settle
+// Start-up animation: a moon circles a planet, then the circle flattens out and the two settle
 // side by side as the eyes, exactly where the eyes rest, so the hand-over is seamless.
 // The planet becomes the left eye and the moon the right one.
 @Composable
@@ -1071,7 +1071,7 @@ fun Intro(settings: Settings, onDone: () -> Unit) {
     Canvas(Modifier.fillMaxSize().background(Color.Black)) {
         val progress = (time / INTRO_SECONDS).coerceIn(0f, 1f)
         val fadeIn = (progress / 0.15f).coerceAtMost(1f)
-        // 0 while orbiting, easing up to 1 as the pair settle into the eyes' places
+        // 0 while circling, easing up to 1 as the pair settle into the eyes' places
         val settle = smoothStep((progress - 0.55f) / 0.45f)
 
         // The eyes' resting size and places (the same sums the eyes use)
@@ -1088,12 +1088,12 @@ fun Intro(settings: Settings, onDone: () -> Unit) {
         val angle = 2f * PI.toFloat() * 1.25f * (progress - 1f) + 0.3f
         val inFront = sin(angle) > 0f || settle > 0.5f    // lower half of the dummy is nearer us
         val nearness = 0.75f + 0.25f * sin(angle)          // smaller when further away
-        val orbitX = planet.x + cos(angle) * eyeSize * 1.05f
-        val orbitY = planet.y + sin(angle) * eyeSize * 0.28f
+        val circleX = planet.x + cos(angle) * eyeSize * 1.05f
+        val circleY = planet.y + sin(angle) * eyeSize * 0.28f
         val moonSize = lerp(eyeSize * 0.3f * nearness, eyeSize, settle)
         val moon = EyeShape(
-            x = lerp(orbitX, middle.x + restOffset, settle),
-            y = lerp(orbitY, middle.y, settle),
+            x = lerp(circleX, middle.x + restOffset, settle),
+            y = lerp(circleY, middle.y, settle),
             width = moonSize,
             height = moonSize
         )

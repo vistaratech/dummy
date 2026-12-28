@@ -158,17 +158,6 @@ fun DummyPage(
         if (it) wake.prepare()
     }
     if (settings.wakeWordOn) {
-        if (onlyFastNames(settings.wakePhrase)) SwitchSetting(
-            "Fast ear for its name",
-            "A small model trained just for \"Orbit\", \"Orby\" and \"Or-bee\": it reacts the moment " +
-                "you finish saying the name. Turn off to use the slower speech recognizer instead " +
-                "(needed for other wake words).",
-            settings.fastWake
-        ) {
-            settings.fastWake = it
-            wake.prepare()
-        }
-        if (settings.fastWake && onlyFastNames(settings.wakePhrase)) LearnMyVoice(settings, wake, name)
         SwitchSetting(
             "Connect early",
             "When you start talking to $name while facing it, it connects to Google straight away, so " +
@@ -1166,75 +1155,3 @@ private fun statusChecks(
     }
     return list
 }
-
-// "Teach it your voice": say its name 10 times; it learns how sure its ear should be for you
-@Composable
-fun LearnMyVoice(settings: Settings, wake: WakeWord, name: String) {
-    var training by remember { mutableStateOf(wake.training) }
-    var takes by remember { mutableIntStateOf(0) }
-    var ready by remember { mutableStateOf(false) }
-    var last by remember { mutableFloatStateOf(0f) }
-    var result by remember { mutableStateOf("") }
-    var hasRecordings by remember { mutableStateOf(wake.myVoiceFolder.list()?.isNotEmpty() == true) }
-    // Follow the training while it runs (it happens on the wake word's own thread)
-    LaunchedEffect(training) {
-        val t = training ?: return@LaunchedEffect
-        while (true) {
-            takes = t.takes
-            ready = t.ready
-            last = t.lastScore
-            if (t.done) {
-                result = t.result
-                hasRecordings = true
-                training = null
-                break
-            }
-            delay(200)
-        }
-    }
-    val custom = settings.earThreshold < STANDARD_EAR_THRESHOLD
-    SettingTitle(
-        "Teach it your voice",
-        "Say \"${settings.wakePhrase.split(",").first().trim().replaceFirstChar { it.uppercase() }}\" " +
-            "$TRAINING_TAKES times, pausing between each, and $name learns how your voice sounds to its " +
-            "ear. The recordings stay on this phone." +
-            if (custom) " Now set for your voice." else ""
-    )
-    val t = training
-    if (t != null) {
-        Text(
-            when {
-                !ready -> "Getting ready…"
-                takes == 0 -> "Say it now"
-                else -> "$takes of $TRAINING_TAKES  ·  last one: ${(last * 100).toInt()}% sure"
-            },
-            color = Accent
-        )
-        OutlinedButton(onClick = {
-            wake.stopTraining()
-            training = null
-        }) { Text("Stop") }
-    } else {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = {
-                result = ""
-                training = wake.startTraining()
-                if (training == null) result = "Couldn't start: the fast ear isn't ready yet."
-            }) { Text(if (custom) "Teach it again" else "Start") }
-            if (custom) {
-                OutlinedButton(onClick = {
-                    settings.earThreshold = STANDARD_EAR_THRESHOLD
-                    result = "Back to the standard setting."
-                }) { Text("Reset") }
-            }
-        }
-        if (result.isNotEmpty()) Text(result, color = Accent, fontSize = 14.sp)
-        if (hasRecordings) {
-            TextButton(onClick = {
-                wake.myVoiceFolder.deleteRecursively()
-                hasRecordings = false
-            }) { Text("Delete my recordings") }
-        }
-    }
-}
-

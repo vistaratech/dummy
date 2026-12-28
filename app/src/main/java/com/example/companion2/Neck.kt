@@ -794,7 +794,7 @@ class NeckLink(private val context: Context, private val settings: Settings) {
     private fun readFirmware(name: String): Pair<Int, ByteArray>? {
         try {
             val bytes = context.assets.open(name).use { it.readBytes() }
-            val tag = "ORBIT_NECK_VERSION=".toByteArray()
+            val tag = "DUMMY_NECK_VERSION=".toByteArray()
             var version = 0
             outer@ for (i in 0..bytes.size - tag.size - 1) {
                 for (j in tag.indices) if (bytes[i + j] != tag[j]) continue@outer

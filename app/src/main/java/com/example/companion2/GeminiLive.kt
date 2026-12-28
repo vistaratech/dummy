@@ -265,18 +265,17 @@ class GeminiLive(
     // Opens a conversation. If greet is given, Dummy speaks first.
     // From the wake word, everything you say from the moment it hears its name is kept and passed
     // on once it's connected, so you can say it all in one go ("Dummy, what time is it?").
-    // `fastEar`: its own wake word model fires ~70 ms after the name ends, so only 100 ms is
-    // skipped (the very end of the name); the speech recognizer is later, 200 ms.
-    fun start(greet: String? = null, fromWakeWord: Boolean = false, fastEar: Boolean = true) {
+    // The first 200 ms is skipped then: the very end of its name.
+    fun start(greet: String? = null, fromWakeWord: Boolean = false) {
         if (socket != null) {
             // Already connected early: this conversation takes it over
-            if (warm && fromWakeWord && greet == null) claimWarm(fastEar)
+            if (warm && fromWakeWord && greet == null) claimWarm()
             return
         }
         connectStartedAt = System.currentTimeMillis()
         if (continuing) ConvoLog.note("Reconnected to Google") else ConvoLog.begin(startReason(greet, fromWakeWord))
         continuing = false
-        skipChunks = if (fromWakeWord) (if (fastEar) 2 else 4) else 0
+        skipChunks = if (fromWakeWord) 4 else 0
         // (A quiet retry after a network hiccup keeps what it was)
         if (fromWakeWord) wokenByName = greet == null else if (greet != null) wokenByName = false
         val apiKey = currentKey()
@@ -372,10 +371,10 @@ class GeminiLive(
     }
 
     // Its name came: the early connection becomes the conversation
-    private fun claimWarm(fastEar: Boolean) {
+    private fun claimWarm() {
         warm = false
         ConvoLog.begin("You said its name (already connected)")
-        skipChunks = if (fastEar) 2 else 4
+        skipChunks = 4
         wokenByName = true
         status = if (ready) "Listening… (tap to end)" else "Connecting…"
         speaker.beginConversation(call = settings.allowInterrupt)

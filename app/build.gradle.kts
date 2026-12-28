@@ -23,8 +23,8 @@ android {
         applicationId = "com.dummy.robot"
         minSdk = 28
         targetSdk = 37
-        versionCode = 5          // raise by 1 for every release
-        versionName = "0.1.4"    // what people see
+        versionCode = 6          // raise by 1 for every release
+        versionName = "0.2.0"    // what people see
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -110,8 +110,6 @@ dependencies {
     // Wake word: Vosk, a free offline speech recognizer (plus JNA, which it needs to run)
     implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.18.1@aar")
-    // Fast wake word: Dummy's own small model for its name (ONNX Runtime runs it on the phone)
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
     // On-phone hand gestures and recognizing who's who (Google MediaPipe; models download on first use)
     implementation("com.google.mediapipe:tasks-vision:0.10.26")  // 0.10.26+ supports 16 KB page sizes (needed for Google Play)
 

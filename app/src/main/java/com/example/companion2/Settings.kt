@@ -138,9 +138,7 @@ class Settings(context: Context) {
     var wakeWordOn by switch("wakeWordOn", false)     // start talking by saying the wake phrase
     var vision by switch("vision", true)              // may take a photo when you ask it to look
     var wakePhrase by text("wakePhrase", "dummy")  // wake words, separated by commas
-    var fastWake by switch("fastWake", true)         // Dummy's own trained ear for its name (faster)
     var connectEarly by switch("connectEarly", true) // connect to Google as you start talking to it
-    var earThreshold by number("earThreshold", 0.5f)  // how sure the fast ear must be (learned from your voice)
     var wakeReply by switch("wakeReply", true)       // answers "Yes?" the moment it hears its name
 
     // Night (Device page): dim or sleep during set hours
