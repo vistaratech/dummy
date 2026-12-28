@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/banner.svg" alt="Dummy, a red and gold desk robot with a phone for a face, looking around and blinking" width="100%">
+  <img src="docs/images/banner.svg" alt="Dummy, a phone with two glowing round eyes that look around and blink" width="100%">
 </p>
 
 <p align="center">
@@ -22,9 +22,6 @@
   <a href="#give-it-a-neck">Give it a neck</a> ·
   <a href="#join-in">Join in</a>
 </p>
-
-> **தமிழ்ல:** Iron Man-ஓட workshop-ல இருக்கிற DUM-E ஞாபகம் இருக்கா? அதே மாதிரி நம்ம மேசைக்கு ஒரு குட்டி robot.
-> பழைய phone தான் முகம். உங்களைப் பார்க்கும், கண் சிமிட்டும், தமிழ்ல பேசும். பேரு **டம்மி**.
 
 ## Why "Dummy"?
 
@@ -60,7 +57,7 @@ cd dummy
 1. Install `app/build/outputs/apk/debug/app-debug.apk` on the phone and stand it sideways.
 2. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey).
 3. In the app, long-press the eyes, open **Device**, paste the key and tap **Test**.
-4. Tap the eyes and say வணக்கம்.
+4. Tap the eyes and say hello.
 
 Without a key the eyes still work; it just can't talk. **Keep your key in the app, never in this repository.**
 
@@ -72,15 +69,17 @@ Without a key the eyes still work; it just can't talk. **Keep your key in the ap
 
 ## Talk to it
 
-Turn on **Settings > Dummy > Talk by saying "Dummy"**, then try:
+Speak in Tamil, English or a mix of both; it answers in Tamil. To call it by name, turn on
+**Settings > Dummy > Talk by saying "Dummy"**, then try:
 
 | Say | It should |
 |---|---|
-| டம்மி, இது என்னன்னு சொல்லு? | Look through the camera and tell you |
-| அஞ்சு நிமிஷத்துக்கு timer வை | Set a five-minute timer |
-| இன்னைக்கு மழை வருமா? | Check today's weather |
-| மழை சத்தம் போடு | Play the sound of rain |
-| குட் நைட் டம்மி | Say goodnight and go to sleep |
+| "Dummy, what is this?" | Look through the camera and tell you |
+| "Set a timer for five minutes" | Start the timer and chime when it's done |
+| "Will it rain today?" | Check today's weather |
+| "Play the sound of rain" | Play a rain soundscape |
+| "Say that in English" | Switch to English until you ask for Tamil again |
+| "Good night, Dummy" | Say goodnight and go to sleep |
 
 ## How it works
 
@@ -115,7 +114,7 @@ speaks [the neck protocol](docs/NECK_PROTOCOL.md) can be Dummy's body.
 - [x] Tamil voice and the "Dummy" wake word built in
 - [ ] Tuning the spoken Tamil in everyday use
 - [ ] Neck set up for small MG90S servos
-- [ ] A 3D-printed body (the robot in the banner is an illustration)
+- [ ] A 3D-printed body
 
 ## Join in
 
