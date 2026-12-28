@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-label="Dummy, a red and gold desk robot with a phone for a face, looking around and blinking">
+  <defs>
+    <radialGradient id="glow" cx="0.69" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#5a1518"/><stop offset="1" stop-color="#120b0c"/>
+    </radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0393b"/><stop offset="1" stop-color="#9c1a1f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd35c"/><stop offset="1" stop-color="#d8941c"/>
+    </linearGradient>
+    <g id="eye">
+      <circle r="42" fill="none" stroke="#19e3ff" stroke-width="17" cx="-3" opacity="0.85"/>
+      <circle r="42" fill="none" stroke="#ff5bd6" stroke-width="17" cx="3" opacity="0.7"/>
+      <circle r="42" fill="none" stroke="#ffffff" stroke-width="13"/>
+    </g>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", "Noto Sans Tamil", "Nirmala UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .arm { transform-origin: 900px 410px; animation: nod 9s ease-in-out infinite; }
+    .look { animation: look 9s ease-in-out infinite; }
+    .lid { transform-box: fill-box; transform-origin: center; animation: blink 4.5s linear infinite; }
+    @keyframes nod { 0%, 18%, 100% { transform: rotate(0deg); } 28%, 45% { transform: rotate(-5deg); } 60%, 82% { transform: rotate(4deg); } }
+    @keyframes look {
+      0%, 16%, 100% { transform: translate(0, 0); }
+      24%, 42% { transform: translate(-34px, -14px); }
+      52%, 60% { transform: translate(0, 16px); }
+      68%, 84% { transform: translate(34px, -12px); }
+    }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95%, 96.5% { transform: scaleY(0.06); } }
+    @media (prefers-reduced-motion: reduce) { .arm, .look, .lid { animation: none; } }
+  </style>
+
+  <rect width="1280" height="560" fill="url(#glow)"/>
+  <rect y="478" width="1280" height="82" fill="#0b0708"/>
+  <rect y="478" width="1280" height="3" fill="#3a1a1c"/>
+
+  <text x="88" y="248" font-size="138" font-weight="800" fill="#ffffff" letter-spacing="-4">Dummy</text>
+  <text x="94" y="322" font-size="52" font-weight="700" fill="#ffc53d">டம்மி</text>
+  <text x="94" y="386" font-size="31" fill="#f1dcdc">The desk robot that talks Tamil</text>
+  <text x="94" y="430" font-size="25" fill="#b99a9b">Made in India</text>
+
+  <ellipse cx="900" cy="484" rx="170" ry="12" fill="#000" opacity="0.55"/>
+  <g class="arm">
+    <g stroke="url(#red)" stroke-width="19" stroke-linecap="round">
+      <path d="M874 408 L864 250"/><path d="M926 408 L916 250"/>
+    </g>
+    <g stroke="#e9a92b" stroke-width="7" stroke-linecap="round">
+      <path d="M871 372 H921"/><path d="M869 338 H919"/>
+    </g>
+    <circle cx="900" cy="408" r="21" fill="url(#gold)"/><circle cx="900" cy="408" r="7" fill="#5e3a05"/>
+    <rect x="694" y="112" width="392" height="190" rx="28" fill="#3b3236"/>
+    <rect x="701" y="119" width="378" height="176" rx="22" fill="#000"/>
+    <g class="look">
+      <g transform="translate(806 207)"><g class="lid"><use href="#eye"/></g></g>
+      <g transform="translate(974 207)"><g class="lid"><use href="#eye"/></g></g>
+    </g>
+  </g>
+  <path d="M842 414 h116 a14 14 0 0 1 14 14 v8 h-144 v-8 a14 14 0 0 1 14 -14 z" fill="url(#gold)"/>
+  <rect x="786" y="434" width="228" height="48" rx="22" fill="url(#red)"/>
+  <circle cx="900" cy="458" r="9" fill="#bff6ff"/><circle cx="900" cy="458" r="15" fill="none" stroke="#7fe9ff" stroke-width="3" opacity="0.7"/>
+</svg>
