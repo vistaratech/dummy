@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="Made in India" src="https://img.shields.io/badge/Made_in-India-FF9933">
-  <img alt="Speaks Tamil" src="https://img.shields.io/badge/Speaks-%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D-c2272d">
+  <img alt="Speaks Tamil" src="https://img.shields.io/badge/Speaks-Tamil-c2272d">
   <img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Compose-7F52FF?logo=kotlin&logoColor=white">
   <img alt="ESP32" src="https://img.shields.io/badge/Neck-ESP32-E7352C?logo=espressif&logoColor=white">
