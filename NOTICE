@@ -1,0 +1,9 @@
+Third-party models in app/src/main/assets/wake
+-----------------------------------------------
+melspectrogram.onnx and embedding_model.onnx come from openWakeWord by David Scripka
+(https://github.com/dscripka/openWakeWord). The code is under the Apache License 2.0; the speech
+embedding model is Google's, also under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+name.onnx was trained with openWakeWord's method on speech made with Piper by Michael Hansen /
+Rhasspy, using LibriTTS-R voice data (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
